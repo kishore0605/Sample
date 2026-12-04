@@ -1,123 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Pega Login → Web Embed Launcher</title>
+<meta charset="UTF-8" />
+<title>Pega Login → Web Embed Launcher</title>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f6f8;
-      color: #333;
-    }
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff0f7;
+    color: #333;
+}
 
-    header {
-      background: #003b5c;
-      color: #fff;
-      padding: 14px 20px;
-      text-align: center;
-      font-size: 18px;
-    }
+/* Header */
+header {
+    background: linear-gradient(135deg, #e20074, #b0005c);
+    color: #fff;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(226, 0, 116, 0.3);
+}
 
-    .center {
-      min-height: calc(100vh - 60px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 20px;
-    }
+/* Login Container */
+.center {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
 
-    button {
-      padding: 14px 28px;
-      font-size: 16px;
-      border: none;
-      border-radius: 6px;
-      background: #0078d4;
-      color: #fff;
-      cursor: pointer;
-    }
+.login-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(226, 0, 116, 0.12);
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+}
 
-    button:hover {
-      background: #005fa3;
-    }
+.login-card h2 {
+    margin-top: 0;
+    color: #e20074;
+    font-size: 28px;
+}
 
-    /* Embed area */
-    #embedSection {
-      display: none;
-      width: 100%;
-      height: calc(100vh - 60px);
-    }
+.login-card p {
+    color: #555;
+    line-height: 1.5;
+}
 
-    pega-embed {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  </style>
+.login-card strong {
+    color: #e20074;
+}
+
+/* Buttons */
+button {
+    padding: 14px 28px;
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: #e20074;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(226, 0, 116, 0.25);
+}
+
+button:hover {
+    background: #c60067;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(226, 0, 116, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Launch Button */
+.launch-btn {
+    margin-top: 20px;
+}
+
+/* Info Text */
+.info-text {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Embed Area */
+#embedSection {
+    display: none;
+    width: 100%;
+    height: calc(100vh - 60px);
+}
+
+pega-embed {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+</style>
 </head>
 
 <body>
-  <header>Pega Application</header>
 
-  <!-- STEP 1: Login Screen -->
-  <div id="loginSection" class="center">
-    <h2>Login to Pega</h2>
+<header>HR Orchestartion</header>
 
-    <p>You will be redirected to the Pega login page.</p>
+<!-- STEP 1: Login Screen -->
+<div id="loginSection" class="center">
+    <div class="login-card">
 
-    <!-- ✅ Pega login opens in same tab -->
-    <a
-      href="https://dtsese-dtsep2p-stg2.pega.net/prweb/"
-      target="_self"
-    >
-      <button>Login</button>
-    </a>
+        <h2>Login to Pega</h2>
 
-    <p style="font-size: 13px; color: #666; max-width: 420px; text-align: center;">
-      After successful login, return to this page and click
-      <strong>Launch Application</strong>.
-    </p>
+        <p>
+            You will be redirected to the Pega login page.
+        </p>
 
-    <button onclick="showEmbed()">Launch Application</button>
-  </div>
+        <!-- Login -->
+        <a
+            href="https://dtsese-dtsep2p-stg2.pega.net/prweb/"
+            target="_self">
+            <button>Login</button>
+        </a>
 
-  <!-- STEP 2: Web Embed -->
-  <div id="embedSection">
-    <!-- Load Pega Embed script ONLY when needed -->
+        <p class="info-text">
+            After successful login, return to this page and click
+            <strong>Launch Application</strong>.
+        </p>
+
+        <button
+            class="launch-btn"
+            onclick="showEmbed()">
+            Launch Application
+        </button>
+
+    </div>
+</div>
+
+<!-- STEP 2: Web Embed -->
+<div id="embedSection">
+
+    <!-- Load Pega Embed -->
     <script
-      src="https://dtsese-dtsep2p-stg2.pega.net/prweb/PRRestService/c11nsvc/v1/pega-embed.js"
-      defer
-    ></script>
+        src="https://dtsese-dtsep2p-stg2.pega.net/prweb/PRRestService/c11nsvc/v1/pega-embed.js"
+        defer>
+    </script>
 
     <pega-embed
-      id="theEmbed"
-      action="createCase"
-      caseTypeID="Mag-TAS-Work-ServiceRequest-SicknessReporting"
-      themeID="TelekomBrand"
-      casePage="assignment"
-	  assignmentHeader="false"
-      appAlias="hr-orchestration-application"
-      pegaServerUrl="https://dtsese-dtsep2p-stg2.pega.net/prweb/"
-      autoReauth="true"
-      authService="pega"
-      clientId="65866277158022513745"
-      style="width:100%; height:100%;">
+        id="theEmbed"
+        action="createCase"
+        caseTypeID="Mag-TAS-Work-ServiceRequest-SicknessReporting"
+        themeID="TelekomBrand"
+        casePage="assignment"
+        assignmentHeader="false"
+        appAlias="hr-orchestration-application"
+        pegaServerUrl="https://dtsese-dtsep2p-stg2.pega.net/prweb/"
+        autoReauth="true"
+        authService="pega"
+        clientId="65866277158022513745"
+        style="width:100%; height:100%;">
     </pega-embed>
-  </div>
 
-  <script>
-    function showEmbed() {
-      document.getElementById("loginSection").style.display = "none";
-      document.getElementById("embedSection").style.display = "block";
-    }
-  </script>
+</div>
+
+<script>
+function showEmbed() {
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("embedSection").style.display = "block";
+}
+</script>
+
 </body>
 </html>
