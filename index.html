@@ -93,19 +93,19 @@
   <div id="embedSection">
     <!-- Load Pega Embed script ONLY when needed -->
     <script
-      src="https://tsystems09.pegalabs.io/prweb/PRRestService/c11nsvc/v1/pega-embed.js"
+      src="https://dtsese-dtsep2p-stg2.pega.net/prweb/PRRestService/c11nsvc/v1/pega-embed.js"
       defer
     ></script>
 
     <pega-embed
       id="theEmbed"
-      action="openPage"
-      pageID="pyHome1"
-      pageClass="Data-Portal"
-      themeID="pyWebSelfService"
-      casePage="fullSelfService"
-      appAlias="docusign-comp"
-      pegaServerUrl="https://tsystems09.pegalabs.io/prweb/"
+      action="createCase"
+      caseTypeID="Mag-TAS-Work-ServiceRequest-SicknessReporting"
+      themeID="TelekomBrand"
+      casePage="assignment"
+	  assignmentHeader="false"
+      appAlias="hr-orchestration-application"
+      pegaServerUrl="https://dtsese-dtsep2p-stg2.pega.net/prweb/"
       autoReauth="true"
       authService="pega"
       clientId="10499839826215351154"
